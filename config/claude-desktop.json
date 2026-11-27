@@ -1,0 +1,23 @@
+{
+  "_comment": "Claude Desktop MCP configuration.",
+  "_instructions": [
+    "1. Copy this file to:",
+    "   macOS: ~/Library/Application Support/Claude/claude_desktop_config.json",
+    "   Linux: ~/.config/Claude/claude_desktop_config.json",
+    "2. Replace /absolute/path/to/your/repo with your actual repo path",
+    "3. Replace /absolute/path/to/mcp-server with where you cloned this repo",
+    "4. Restart Claude Desktop"
+  ],
+  "mcpServers": {
+    "codebase": {
+      "command": "node",
+      "args": ["/absolute/path/to/mcp-server/dist/index.js"],
+      "env": {
+        "REPO_PATH": "/absolute/path/to/your/repo",
+        "LDAP_URL": "ldap://your-ldap-server:389",
+        "LDAP_BASE_DN": "dc=yourcompany,dc=com",
+        "LOG_LEVEL": "info"
+      }
+    }
+  }
+}

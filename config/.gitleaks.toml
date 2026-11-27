@@ -1,0 +1,57 @@
+# gitleaks.toml — place at repo root as .gitleaks.toml
+
+title = "Adserver Monorepo Secret Scan"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "internal-ip-172-20"
+description = "Hardcoded internal infrastructure IP (172.20.x.x range)"
+regex = '''172\.20\.\d{1,3}\.\d{1,3}'''
+severity = "HIGH"
+tags = ["network", "infrastructure"]
+
+[[rules]]
+id = "debug-secret-param"
+description = "Hardcoded debug=secret token in HTTP requests"
+regex = '''debug=secret'''
+severity = "CRITICAL"
+tags = ["token", "http"]
+
+[[rules]]
+id = "flask-placeholder-secret"
+description = "Placeholder or TODO Flask secret key"
+regex = '''(?i)(TODO|super secret|another super secret key)'''
+severity = "HIGH"
+tags = ["flask", "web"]
+
+[[rules]]
+id = "flask-secret-key-assignment"
+description = "Flask SECRET_KEY or WTF_CSRF_SECRET_KEY hardcoded value"
+regex = '''(?:WTF_CSRF_SECRET_KEY|SECRET_KEY)\s*=\s*['"][^'"]{3,}['"]'''
+severity = "CRITICAL"
+tags = ["flask", "csrf"]
+
+[[rules]]
+id = "x-auth-token-hardcoded"
+description = "Hardcoded X_AUTH_TOKEN value"
+regex = '''X_AUTH_TOKEN\s*=\s*['"][^'"]+['"]'''
+severity = "HIGH"
+tags = ["token", "auth"]
+
+[[rules]]
+id = "ssl-chain-password"
+description = "Password argument on SSL load_cert_chain call"
+regex = '''load_cert_chain\([^)]*password\s*=\s*['"][^'"]+['"][^)]*\)'''
+severity = "MEDIUM"
+tags = ["ssl", "certificate"]
+
+[allowlist]
+description = "Known safe patterns"
+regexes = [
+  '''REDACTED''',
+  '''example\.com''',
+  '''localhost''',
+  '''127\.0\.0\.1''',
+]

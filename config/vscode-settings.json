@@ -1,0 +1,23 @@
+{
+  "_comment": "VS Code MCP Server configuration for GitHub Copilot / Cline / Continue extensions.",
+  "_instructions": [
+    "Add the 'mcp' block below into your VS Code settings.json",
+    "Open: Cmd/Ctrl+Shift+P → 'Open User Settings (JSON)'",
+    "Replace paths and LDAP values for your environment"
+  ],
+  "mcp": {
+    "servers": {
+      "codebase": {
+        "type": "stdio",
+        "command": "node",
+        "args": ["/absolute/path/to/mcp-server/dist/index.js"],
+        "env": {
+          "REPO_PATH": "/absolute/path/to/your/repo",
+          "LDAP_URL": "ldap://your-ldap-server:389",
+          "LDAP_BASE_DN": "dc=yourcompany,dc=com",
+          "LOG_LEVEL": "info"
+        }
+      }
+    }
+  }
+}

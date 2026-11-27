@@ -1,0 +1,30 @@
+{
+  "name": "mcp-codebase-server",
+  "version": "0.1.0",
+  "description": "Security-first MCP server for C++ monorepo — zero code egress",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node --env-file=.env dist/index.js",
+    "dev": "tsx --env-file=.env watch src/index.ts",
+    "index": "tsx --env-file=.env src/indexer/index-runner.ts",
+    "test": "node --experimental-vm-modules node_modules/.bin/jest"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "better-sqlite3": "^11.0.0",
+    "chokidar": "^3.6.0",
+    "ldapts": "^4.2.6",
+    "simple-git": "^3.22.0",
+    "tree-sitter": "^0.21.1",
+    "tree-sitter-cpp": "^0.22.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^20.11.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3"
+  }
+}

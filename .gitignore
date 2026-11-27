@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Local environment & secrets (NEVER commit)
+.env
+.env.local
+.env.*.local
+
+# Local tool / editor state
+.claude/
+.vscode/
+.idea/
+
+# Runtime data (index + audit logs live outside the repo by default)
+*.db
+*.sqlite
+.mcp-server/
+audit/
+*.jsonl
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
